@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/stations/bonfire.png" id="1_bonfire"]
+[ext_resource type="Script" path="res://scripts/bonfire_checkpoint.gd" id="2_script"]
+[ext_resource type="FontFile" path="res://assets/Icons/04B_03__.TTF" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/stations/Fire_01-Sheet.png" id="4_fire"]
+[ext_resource type="Texture2D" path="res://assets/stations/Smoke-Sheet.png" id="5_smoke"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 34.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_0"]
+atlas = ExtResource("4_fire")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_1"]
+atlas = ExtResource("4_fire")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_2"]
+atlas = ExtResource("4_fire")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_3"]
+atlas = ExtResource("4_fire")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smoke_0"]
+atlas = ExtResource("5_smoke")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smoke_1"]
+atlas = ExtResource("5_smoke")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smoke_2"]
+atlas = ExtResource("5_smoke")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smoke_3"]
+atlas = ExtResource("5_smoke")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fire"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_3")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smoke"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smoke_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smoke_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smoke_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smoke_3")
+}],
+"loop": true,
+"name": &"rise",
+"speed": 5.0
+}]
+
+[node name="BonfireCheckpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_bonfire")
+
+[node name="Fire" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_fire")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Smoke" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -18)
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.72)
+sprite_frames = SubResource("SpriteFrames_smoke")
+animation = &"rise"
+autoplay = "rise"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -32.0
+offset_top = -42.0
+offset_right = 32.0
+offset_bottom = -19.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "Press E"

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bqjbmfyoevyyb"]
+
+[ext_resource type="Script" uid="uid://3bjjvldxefpr" path="res://scripts/floating_text.gd" id="1_vqah5"]
+[ext_resource type="Texture2D" uid="uid://cenhn8dtv3ec4" path="res://assets/Icons/crit.png" id="2_ki2nc"]
+
+[node name="FloatingText" type="Node2D" unique_id=181929727]
+script = ExtResource("1_vqah5")
+
+[node name="TextLabel" type="Label" parent="."]
+offset_left = -24.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 14
+text = "0"
+horizontal_alignment = 1
+
+[node name="CritSprite" type="Sprite2D" parent="." unique_id=656533802]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.35416666, 0.38235295)
+texture = ExtResource("2_ki2nc")

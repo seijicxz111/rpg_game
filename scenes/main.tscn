@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c8yrn5e73k42c"]
+
+[ext_resource type="PackedScene" uid="uid://d4c25yk2qi4n8" path="res://scenes/hud.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://c4af0xkfyyoe0" path="res://scenes/world.tscn" id="4_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://diiihvbhi0pk" path="res://scenes/inventory_ui.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://djaa2exokxeu6" path="res://scenes/stats_menu.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://5krarx14mccq" path="res://scenes/shop_ui.tscn" id="7_shop"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_ui.tscn" id="8_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/quest_log_ui.tscn" id="9_quest_log"]
+[ext_resource type="Script" uid="uid://bu4qaren4iodd" path="res://scripts/debug_tools.gd" id="10_debug"]
+[ext_resource type="PackedScene" path="res://scenes/blacksmith_ui.tscn" id="11_blacksmith_ui"]
+
+[node name="main" type="Node2D" unique_id=2120445771]
+
+[node name="DebugTools" type="Node" parent="." unique_id=1940086455]
+script = ExtResource("10_debug")
+
+[node name="HUD" parent="." unique_id=1750767495 instance=ExtResource("4_jyhfs")]
+
+[node name="InventoryUI" parent="." unique_id=1807758184 instance=ExtResource("5_tbgi4")]
+
+[node name="StatsMenu" parent="." unique_id=1860510248 instance=ExtResource("6_tefeu")]
+
+[node name="ShopUI" parent="." unique_id=158249525 instance=ExtResource("7_shop")]
+
+[node name="BlacksmithUI" parent="." unique_id=1053255040 instance=ExtResource("11_blacksmith_ui")]
+
+[node name="DialogueUI" parent="." unique_id=1755149061 instance=ExtResource("8_dialogue")]
+
+[node name="QuestLogUI" parent="." unique_id=931820410 instance=ExtResource("9_quest_log")]
+
+[node name="World" parent="." unique_id=20886430 instance=ExtResource("4_o6xl0")]

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/blacksmith.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/stations/bonfire.png" id="3_forge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 46.0
+
+[sub_resource type="Gradient" id="Gradient_spark_fade"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.92, 0.34, 1, 1, 0.45, 0.16, 0.78, 0.35, 0.16, 0.05, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_spark_fade"]
+gradient = SubResource("Gradient_spark_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector3(0, -1, 0)
+spread = 68.0
+initial_velocity_min = 38.0
+initial_velocity_max = 92.0
+gravity = Vector3(0, 72, 0)
+scale_min = 0.45
+scale_max = 1.15
+color_ramp = SubResource("GradientTexture1D_spark_fade")
+
+[node name="Blacksmith" type="Area2D"]
+collision_layer = 0
+script = ExtResource("1_script")
+
+[node name="StationVisual" type="Node2D" parent="."]
+
+[node name="ForgeSprite" type="Sprite2D" parent="StationVisual"]
+texture_filter = 1
+position = Vector2(0, -10)
+texture = ExtResource("3_forge")
+
+[node name="AnvilBlock" type="Polygon2D" parent="StationVisual"]
+position = Vector2(14, 7)
+color = Color(0.31, 0.34, 0.36, 1)
+polygon = PackedVector2Array(-12, -5, 11, -5, 14, 0, 7, 6, -11, 6, -15, 1)
+
+[node name="AnvilTop" type="Polygon2D" parent="StationVisual"]
+position = Vector2(14, 1)
+color = Color(0.56, 0.59, 0.62, 1)
+polygon = PackedVector2Array(-15, -4, 15, -4, 10, 2, -12, 2)
+
+[node name="HammerVisual" type="Node2D" parent="StationVisual"]
+visible = false
+position = Vector2(28, -18)
+rotation = -0.733038
+
+[node name="Handle" type="Polygon2D" parent="StationVisual/HammerVisual"]
+color = Color(0.42, 0.24, 0.12, 1)
+polygon = PackedVector2Array(-2, -2, 18, -2, 18, 2, -2, 2)
+
+[node name="Head" type="Polygon2D" parent="StationVisual/HammerVisual"]
+position = Vector2(-4, 0)
+color = Color(0.62, 0.65, 0.66, 1)
+polygon = PackedVector2Array(-8, -5, 5, -5, 5, 5, -8, 5)
+
+[node name="SparkParticles" type="GPUParticles2D" parent="StationVisual"]
+texture_filter = 1
+position = Vector2(14, -4)
+emitting = false
+amount = 24
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.86
+visibility_rect = Rect2(-48, -48, 96, 96)
+process_material = SubResource("ParticleProcessMaterial_sparks")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="UpgradeAudio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(14, 0)
+volume_db = -4.0
+max_distance = 220.0
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -42.0
+offset_top = -68.0
+offset_right = 42.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "Press E"
+horizontal_alignment = 1

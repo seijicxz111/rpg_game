@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ckai6k7sg4qeh"]
+
+[ext_resource type="Script" uid="uid://ckbh1m3y2mxba" path="res://scripts/level_up_popup.gd" id="1_tyosj"]
+[ext_resource type="Texture2D" uid="uid://1vstitv2fjsi" path="res://assets/Icons/lvl_up_blue.png" id="2_tyosj"]
+[ext_resource type="FontFile" path="res://assets/Icons/04B_03__.TTF" id="3_font"]
+
+[node name="LevelUpPopup" type="Node2D" unique_id=1251144723]
+script = ExtResource("1_tyosj")
+
+[node name="Badge" type="Sprite2D" parent="." unique_id=1086364348]
+texture_filter = 1
+position = Vector2(5.9604645e-08, 0)
+scale = Vector2(0.24067165, 0.23437501)
+texture = ExtResource("2_tyosj")
+
+[node name="LevelLabel" type="Label" parent="Badge" unique_id=1376942529]
+offset_left = -33.0
+offset_top = 8.0
+offset_right = 34.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 9

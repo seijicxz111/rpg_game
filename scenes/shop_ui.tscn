@@ -1,0 +1,648 @@
+[gd_scene format=3 uid="uid://5krarx14mccq"]
+
+[ext_resource type="Script" uid="uid://d05bdfcx4a3v4" path="res://scripts/shop_ui.gd" id="1_shop"]
+[ext_resource type="Texture2D" uid="uid://biam6a0k7ou3o" path="res://assets/Icons/shop.png" id="2_shop_bg"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://qmboxyfsxkmk" path="res://assets/Icons/shop_merchant.png" id="4_merchant_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crtus"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(0, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epbsd"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(128, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usj2y"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(256, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bidp2"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(384, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obwu6"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(512, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3xdf"]
+atlas = ExtResource("4_merchant_sheet")
+region = Rect2(640, 0, 128, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shop_merchant"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crtus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epbsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usj2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bidp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obwu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3xdf")
+}],
+"loop": false,
+"name": &"open_shop",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
+
+[node name="ShopUI" type="CanvasLayer" unique_id=53794232]
+script = ExtResource("1_shop")
+
+[node name="Root" type="Control" parent="." unique_id=2080632938]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 371.0
+offset_bottom = 241.0
+
+[node name="Background" type="TextureRect" parent="Root" unique_id=1906595401]
+texture_filter = 1
+layout_mode = 0
+offset_right = 371.0
+offset_bottom = 241.0
+mouse_filter = 2
+texture = ExtResource("2_shop_bg")
+
+[node name="MerchantWindow" type="Control" parent="Root" unique_id=546814334]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 110.0
+offset_bottom = 123.0
+mouse_filter = 2
+
+[node name="MerchantAnim" type="AnimatedSprite2D" parent="Root/MerchantWindow" unique_id=1387809568]
+texture_filter = 1
+position = Vector2(-17, -19)
+scale = Vector2(1, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_shop_merchant")
+animation = &"open_shop"
+frame = 5
+frame_progress = 1.0
+centered = false
+
+[node name="PlayerInfo" type="Control" parent="Root" unique_id=472636899]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 152.0
+offset_right = 105.0
+offset_bottom = 193.0
+
+[node name="GoldLabel" type="Label" parent="Root/PlayerInfo" unique_id=1567526348]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -6.0
+offset_right = 74.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "1"
+clip_text = true
+
+[node name="InventoryLabel" type="Label" parent="Root/PlayerInfo" unique_id=1490602410]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 85.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "1"
+clip_text = true
+
+[node name="FeedbackLabel" type="Label" parent="Root/PlayerInfo" unique_id=1451326577]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 44.0
+offset_right = 90.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+clip_text = true
+
+[node name="ItemsList" type="Control" parent="Root" unique_id=713680334]
+anchors_preset = 0
+offset_left = 126.0
+offset_top = 48.0
+offset_right = 218.0
+offset_bottom = 197.0
+
+[node name="Row1" type="Control" parent="Root/ItemsList" unique_id=701777362]
+anchors_preset = 0
+offset_right = 92.0
+offset_bottom = 25.0
+
+[node name="Highlight" type="ColorRect" parent="Root/ItemsList/Row1" unique_id=1958663715]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 91.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.87, 0.7, 0.23, 0.45)
+
+[node name="Icon" type="TextureRect" parent="Root/ItemsList/Row1" unique_id=1825916012]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemsList/Row1" unique_id=1480462534]
+layout_mode = 0
+offset_left = 34.0
+offset_right = 78.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+clip_text = true
+
+[node name="QuantityLabel" type="Label" parent="Root/ItemsList/Row1" unique_id=948218492]
+layout_mode = 0
+offset_left = 58.0
+offset_right = 75.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="PriceLabel" type="Label" parent="Root/ItemsList/Row1" unique_id=1890805797]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 8.0
+offset_right = 75.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Button" type="Button" parent="Root/ItemsList/Row1" unique_id=978458899]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+flat = true
+
+[node name="Row2" type="Control" parent="Root/ItemsList" unique_id=505494162]
+anchors_preset = 0
+offset_top = 31.0
+offset_right = 92.0
+offset_bottom = 56.0
+
+[node name="Highlight" type="ColorRect" parent="Root/ItemsList/Row2" unique_id=1839755372]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 91.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.87, 0.7, 0.23, 0.45)
+
+[node name="Icon" type="TextureRect" parent="Root/ItemsList/Row2" unique_id=1537291360]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemsList/Row2" unique_id=2091354996]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 4.0
+offset_right = 75.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+clip_text = true
+
+[node name="QuantityLabel" type="Label" parent="Root/ItemsList/Row2" unique_id=1767758048]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="PriceLabel" type="Label" parent="Root/ItemsList/Row2" unique_id=163103184]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 9.0
+offset_right = 75.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Button" type="Button" parent="Root/ItemsList/Row2" unique_id=944098029]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+flat = true
+
+[node name="Row3" type="Control" parent="Root/ItemsList" unique_id=2040952534]
+anchors_preset = 0
+offset_top = 62.0
+offset_right = 92.0
+offset_bottom = 87.0
+
+[node name="Highlight" type="ColorRect" parent="Root/ItemsList/Row3" unique_id=1295300315]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 91.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.87, 0.7, 0.23, 0.45)
+
+[node name="Icon" type="TextureRect" parent="Root/ItemsList/Row3" unique_id=416707778]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemsList/Row3" unique_id=2009362351]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 4.0
+offset_right = 75.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+clip_text = true
+
+[node name="QuantityLabel" type="Label" parent="Root/ItemsList/Row3" unique_id=1613201228]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 2.0
+offset_right = 75.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="PriceLabel" type="Label" parent="Root/ItemsList/Row3" unique_id=857924850]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 10.0
+offset_right = 75.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Button" type="Button" parent="Root/ItemsList/Row3" unique_id=614323271]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+flat = true
+
+[node name="Row4" type="Control" parent="Root/ItemsList" unique_id=128786573]
+anchors_preset = 0
+offset_top = 93.0
+offset_right = 92.0
+offset_bottom = 118.0
+
+[node name="Highlight" type="ColorRect" parent="Root/ItemsList/Row4" unique_id=110272189]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 91.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.87, 0.7, 0.23, 0.45)
+
+[node name="Icon" type="TextureRect" parent="Root/ItemsList/Row4" unique_id=1067854816]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemsList/Row4" unique_id=1980042966]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 4.0
+offset_right = 75.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+clip_text = true
+
+[node name="QuantityLabel" type="Label" parent="Root/ItemsList/Row4" unique_id=1272110107]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 3.0
+offset_right = 75.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="PriceLabel" type="Label" parent="Root/ItemsList/Row4" unique_id=1513921111]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 11.0
+offset_right = 75.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Button" type="Button" parent="Root/ItemsList/Row4" unique_id=1708276350]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+flat = true
+
+[node name="Row5" type="Control" parent="Root/ItemsList" unique_id=1880180485]
+anchors_preset = 0
+offset_top = 124.0
+offset_right = 92.0
+offset_bottom = 149.0
+
+[node name="Highlight" type="ColorRect" parent="Root/ItemsList/Row5" unique_id=178828802]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 91.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.87, 0.7, 0.23, 0.45)
+
+[node name="Icon" type="TextureRect" parent="Root/ItemsList/Row5" unique_id=1319151198]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemsList/Row5" unique_id=1770398192]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 4.0
+offset_right = 75.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+clip_text = true
+
+[node name="QuantityLabel" type="Label" parent="Root/ItemsList/Row5" unique_id=847580825]
+layout_mode = 0
+offset_left = 58.0
+offset_right = 75.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="PriceLabel" type="Label" parent="Root/ItemsList/Row5" unique_id=928427663]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 9.0
+offset_right = 75.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 7
+text = "1"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Button" type="Button" parent="Root/ItemsList/Row5" unique_id=1329336685]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+flat = true
+
+[node name="ItemDetails" type="Control" parent="Root" unique_id=1805323825]
+anchors_preset = 0
+offset_left = 253.0
+offset_top = 45.0
+offset_right = 351.0
+offset_bottom = 216.0
+
+[node name="Icon" type="TextureRect" parent="Root/ItemDetails" unique_id=627134058]
+texture_filter = 1
+layout_mode = 0
+offset_left = 14.0
+offset_right = 68.0
+offset_bottom = 48.0
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Root/ItemDetails" unique_id=600698905]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 57.0
+offset_right = 53.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "1"
+clip_text = true
+
+[node name="TypeLabel" type="Label" parent="Root/ItemDetails" unique_id=1729663441]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 75.0
+offset_right = 86.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "1"
+clip_text = true
+
+[node name="DescriptionLabel" type="Label" parent="Root/ItemDetails" unique_id=535991008]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 89.0
+offset_right = 85.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+clip_text = true
+
+[node name="StatLabel" type="Label" parent="Root/ItemDetails" unique_id=1723454875]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 133.0
+offset_right = 89.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "1"
+clip_text = true
+
+[node name="Buttons" type="Control" parent="Root" unique_id=1521486431]
+anchors_preset = 0
+
+[node name="PrimaryButton" type="Button" parent="Root/Buttons" unique_id=860063784]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 206.0
+offset_right = 196.0
+offset_bottom = 222.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_colors/font_disabled_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+text = "BUY"
+flat = true
+
+[node name="BuyModeButton" type="Button" parent="Root/Buttons" unique_id=611136690]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 208.0
+offset_right = 270.0
+offset_bottom = 221.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_colors/font_disabled_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+text = "SELL"
+flat = true
+
+[node name="SellAllButton" type="Button" parent="Root/Buttons" unique_id=205331771]
+visible = false
+layout_mode = 0
+offset_left = 230.0
+offset_top = 208.0
+offset_right = 274.0
+offset_bottom = 221.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_colors/font_disabled_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+text = "SELL ALL"
+flat = true
+
+[node name="TertiaryButton" type="Button" parent="Root/Buttons" unique_id=2078672871]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 208.0
+offset_right = 347.0
+offset_bottom = 221.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_colors/font_disabled_color = Color(0.05, 0.03, 0.02, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+text = "EXIT"
+flat = true

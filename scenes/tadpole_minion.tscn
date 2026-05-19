@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dichubx2jnkqs"]
+
+[ext_resource type="Script" path="res://scripts/tadpole_minion.gd" id="1_tad"]
+[ext_resource type="Script" path="res://scripts/components/hit_box.gd" id="2_hit"]
+[ext_resource type="Script" path="res://scripts/components/hurt_box.gd" id="3_hurt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 15.0
+
+[node name="TadpoleMinion" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 6
+script = ExtResource("1_tad")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Tail" type="Polygon2D" parent="Visual"]
+position = Vector2(-11, 3)
+color = Color(0.17, 0.48, 0.17, 1)
+polygon = PackedVector2Array(4, -5, -16, -9, -8, 1, -17, 10, 4, 6)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(0.28, 0.72, 0.2, 1)
+polygon = PackedVector2Array(-12, -8, 2, -13, 14, -5, 14, 8, 1, 14, -13, 7)
+
+[node name="Belly" type="Polygon2D" parent="Visual"]
+position = Vector2(3, 3)
+color = Color(0.7, 0.88, 0.34, 1)
+polygon = PackedVector2Array(-6, -5, 4, -6, 9, 0, 4, 7, -6, 6)
+
+[node name="Eye" type="Polygon2D" parent="Visual"]
+position = Vector2(8, -7)
+color = Color(0.02, 0.03, 0.02, 1)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_hit")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("3_hurt")
+damage = 7
+knockback_force = 120.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_hurt")

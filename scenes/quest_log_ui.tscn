@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_log_ui.gd" id="1_quest_log"]
+
+[node name="QuestLogUI" type="CanvasLayer"]
+layer = 7
+script = ExtResource("1_quest_log")

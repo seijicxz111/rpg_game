@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://d4c25yk2qi4n8"]
+
+[ext_resource type="Script" uid="uid://ntvsgup5fp1b" path="res://scripts/hud.gd" id="1_6fi6k"]
+[ext_resource type="PackedScene" uid="uid://ckai6k7sg4qeh" path="res://scenes/level_up_popup.tscn" id="2_5pdws"]
+[ext_resource type="Texture2D" uid="uid://d000soex6b1vn" path="res://assets/Icons/healt_ghost_upd.png" id="2_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://dk4g57g4hloqi" path="res://assets/Icons/health_progress_upd.png" id="3_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://l8fc7s0dhrl4" path="res://assets/Icons/lvl_indicator.png" id="5_5pdws"]
+[ext_resource type="Texture2D" uid="uid://cwastsnrvretj" path="res://assets/Icons/exp_fill.png" id="5_047uy"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="6_047uy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6fi6k"]
+load_path = "res://.godot/imported/stamina_fill.png-194e45b33d2f02c6ccde251ed6b90d08.ctex"
+
+[node name="HUD" type="CanvasLayer" unique_id=1750767495]
+script = ExtResource("1_6fi6k")
+level_up_popup_scene = ExtResource("2_5pdws")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1291047452]
+texture_filter = 1
+offset_left = 1.0000153
+offset_top = 7.000004
+offset_right = 137.00002
+offset_bottom = 35.000004
+scale = Vector2(5, 5)
+size_flags_stretch_ratio = 0.0
+value = 100.0
+texture_under = ExtResource("2_uo2fv")
+texture_progress = ExtResource("3_uo2fv")
+texture_progress_offset = Vector2(15, 11)
+
+[node name="StaminaBar" type="TextureProgressBar" parent="." unique_id=206932421]
+texture_filter = 1
+offset_left = 1.0
+offset_top = 7.0000153
+offset_right = 137.0
+offset_bottom = 35.000015
+scale = Vector2(5, 5)
+size_flags_stretch_ratio = 0.0
+value = 100.0
+texture_progress = SubResource("CompressedTexture2D_6fi6k")
+texture_progress_offset = Vector2(17, 9)
+
+[node name="CircularXP" type="TextureProgressBar" parent="." unique_id=1463170763]
+texture_filter = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 80.0
+fill_mode = 4
+radial_initial_angle = 180.0
+nine_patch_stretch = true
+texture_progress = ExtResource("5_047uy")
+
+[node name="LevelBadge" type="TextureRect" parent="." unique_id=372187940]
+texture_filter = 1
+offset_left = 87.0
+offset_top = 30.0
+offset_right = 113.0
+offset_bottom = 47.0
+texture = ExtResource("5_5pdws")
+
+[node name="Label" type="Label" parent="LevelBadge" unique_id=801143328]
+layout_mode = 0
+offset_left = 34.0
+offset_top = -2.0
+offset_right = 65.0
+offset_bottom = 22.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_047uy")
+theme_override_font_sizes/font_size = 23
+text = "1"
+
+[node name="GoldLabel" type="Label" parent="."]
+offset_left = 18.0
+offset_top = 88.0
+offset_right = 160.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 0.86, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_047uy")
+theme_override_font_sizes/font_size = 14
+text = "Gold: 0"

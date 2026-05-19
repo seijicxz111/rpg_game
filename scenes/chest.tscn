@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7qco13tgum2e"]
+
+[ext_resource type="Script" path="res://scripts/chest.gd" id="1_chest"]
+[ext_resource type="Texture2D" uid="uid://dpws5yxm40hjf" path="res://assets/stations/chests.png" id="2_chests"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="3_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed_chest"]
+atlas = ExtResource("2_chests")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opened_chest"]
+atlas = ExtResource("2_chests")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chest"]
+size = Vector2(34, 26)
+
+[node name="Chest" type="Area2D" unique_id=232567176]
+collision_layer = 0
+script = ExtResource("1_chest")
+
+[node name="ClosedSprite" type="Sprite2D" parent="." unique_id=1767629712]
+texture_filter = 1
+texture = SubResource("AtlasTexture_closed_chest")
+
+[node name="OpenedSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = SubResource("AtlasTexture_opened_chest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=387947865]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_chest")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=469857273]
+visible = false
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "Open"
+horizontal_alignment = 1

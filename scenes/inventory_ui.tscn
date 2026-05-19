@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://diiihvbhi0pk"]
+
+[ext_resource type="Script" uid="uid://bmkqa7c6ntju1" path="res://scripts/inventory_ui.gd" id="1_ylkvr"]
+[ext_resource type="Texture2D" uid="uid://d2n7rk74regtn" path="res://assets/Icons/inventory.png" id="2_mdwe3"]
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=1807758184]
+script = ExtResource("1_ylkvr")
+
+[node name="Panel" type="NinePatchRect" parent="." unique_id=634592498]
+texture_filter = 1
+offset_left = 413.0
+offset_top = 135.0
+offset_right = 760.0
+offset_bottom = 480.0
+texture = ExtResource("2_mdwe3")
+
+[node name="GridContainer" type="GridContainer" parent="Panel" unique_id=325685264]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 58.0
+offset_right = 404.0
+offset_bottom = 422.0
+columns = 6
+
+[node name="ToolTipLabel" type="Label" parent="Panel" unique_id=682997110]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 344.0
+offset_right = 343.0
+offset_bottom = 411.0
+
+[node name="CloseButton" type="Button" parent="Panel" unique_id=1349683278]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 304.0
+offset_top = 8.0
+offset_right = 332.0
+offset_bottom = 36.0
+flat = true

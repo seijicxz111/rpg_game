@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/blacksmith_ui.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="2_font"]
+
+[node name="BlacksmithUI" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 196.0
+
+[node name="Panel" type="Panel" parent="Root"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 196.0
+
+[node name="TitleLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 288.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.86, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "BLACKSMITH"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 36.0
+offset_right = 284.0
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "Weapon +0 / +5"
+
+[node name="DamageLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 284.0
+offset_bottom = 72.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "Damage bonus: +0 -> +2"
+
+[node name="CostLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 80.0
+offset_right = 284.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "Cost: 25G"
+
+[node name="MaterialLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 284.0
+offset_bottom = 116.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "Bone 0/2   Fang 0/0"
+
+[node name="FeedbackLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 142.0
+offset_right = 284.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.84, 1, 0.64, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = ""
+
+[node name="RemainingLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 122.0
+offset_right = 284.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(0.78, 0.86, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "To max: 425G  Bone 37  Fang 11"
+
+[node name="UpgradeButton" type="Button" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 164.0
+offset_right = 148.0
+offset_bottom = 188.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "UPGRADE"
+
+[node name="CloseButton" type="Button" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 164.0
+offset_right = 284.0
+offset_bottom = 188.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "CLOSE"

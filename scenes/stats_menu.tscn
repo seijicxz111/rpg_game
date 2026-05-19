@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://djaa2exokxeu6"]
+
+[ext_resource type="Script" uid="uid://dpr7rhiq84uy4" path="res://scripts/stats_menu.gd" id="1_54j87"]
+[ext_resource type="Texture2D" uid="uid://drlbrwxfyk4v" path="res://assets/Icons/stats_ui.png" id="2_c80mx"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="3_v28qv"]
+[ext_resource type="Texture2D" uid="uid://cl08e0mb5b83e" path="res://assets/Icons/health_stats_progress.png" id="4_p0xmy"]
+[ext_resource type="Texture2D" uid="uid://d32so531o3b0" path="res://assets/Icons/xp_stats_progress.png" id="5_qn2sr"]
+[ext_resource type="Texture2D" uid="uid://e01xl3ni5ofa" path="res://assets/Icons/stamina_stats_progress.png" id="6_rn5cy"]
+
+[node name="StatsMenu" type="CanvasLayer" unique_id=788302121]
+script = ExtResource("1_54j87")
+
+[node name="Root" type="Control" parent="." unique_id=339650740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="Root" unique_id=1456175815]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -239.0
+offset_right = 257.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Root/Panel" unique_id=988905042]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_c80mx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Values" type="Control" parent="Root/Panel" unique_id=592422866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LevelValueLabel" type="Label" parent="Root/Panel/Values" unique_id=1455148109]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 82.0
+offset_right = 242.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 18
+text = "1"
+
+[node name="HpBar" type="TextureProgressBar" parent="Root/Panel/Values" unique_id=2117173776]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 136.0
+offset_right = 226.0
+offset_bottom = 140.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("4_p0xmy")
+
+[node name="HpValueLabel" type="Label" parent="Root/Panel/Values" unique_id=803623882]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 151.0
+offset_right = 269.0
+offset_bottom = 173.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 12
+text = "100 / 100"
+horizontal_alignment = 1
+
+[node name="XpBar" type="TextureProgressBar" parent="Root/Panel/Values" unique_id=1460875618]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 186.0
+offset_right = 226.0
+offset_bottom = 190.0
+max_value = 80.0
+value = 80.0
+nine_patch_stretch = true
+texture_progress = ExtResource("5_qn2sr")
+
+[node name="ExpValueLabel" type="Label" parent="Root/Panel/Values" unique_id=1710222516]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 201.0
+offset_right = 277.0
+offset_bottom = 223.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 12
+text = "0 / 80"
+horizontal_alignment = 1
+
+[node name="StaBar" type="TextureProgressBar" parent="Root/Panel/Values" unique_id=1392200758]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 232.0
+offset_right = 226.0
+offset_bottom = 236.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("6_rn5cy")
+
+[node name="StaValueLabel" type="Label" parent="Root/Panel/Values" unique_id=1985273076]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 247.0
+offset_right = 269.0
+offset_bottom = 269.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 12
+text = "100 / 100"
+horizontal_alignment = 1
+
+[node name="AvailablePointsLabel" type="Label" parent="Root/Panel/Values" unique_id=160773245]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 296.0
+offset_right = 165.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+
+[node name="StrValueLabel" type="Label" parent="Root/Panel/Values" unique_id=1639169300]
+layout_mode = 0
+offset_left = 357.0
+offset_top = 37.0
+offset_right = 385.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0.5294118, 0.007843138, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+
+[node name="AgiValueLabel" type="Label" parent="Root/Panel/Values" unique_id=450455021]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 81.0
+offset_right = 386.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.8980392, 0.6901961, 0.21960784, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+
+[node name="VitValueLabel" type="Label" parent="Root/Panel/Values" unique_id=70530731]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 125.0
+offset_right = 386.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0.3764706, 0.58431375, 0.015686275, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+
+[node name="DexValueLabel" type="Label" parent="Root/Panel/Values" unique_id=573534671]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 169.0
+offset_right = 386.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+
+[node name="IntValueLabel" type="Label" parent="Root/Panel/Values" unique_id=1154778629]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 213.0
+offset_right = 386.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0.09019608, 0.27058825, 0.48235294, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Root/Panel/Values" unique_id=2004774905]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 262.0
+offset_right = 482.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 12
+text = "1"
+autowrap_mode = 2
+
+[node name="DerivedCritLabel" type="Label" parent="Root/Panel/Values" unique_id=544931440]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 340.0
+offset_right = 206.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 14
+text = "Crit chance a
+nd crit damage
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DerivedAttackLabel" type="Label" parent="Root/Panel/Values" unique_id=206000220]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 343.0
+offset_right = 346.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 19
+text = "+0% SPD
++0 STA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DerivedAttackSpdLabel" type="Label" parent="Root/Panel/Values" unique_id=1089831615]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 343.0
+offset_right = 509.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 15
+text = "atk speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DerivedEvasionLabel" type="Label" parent="Root/Panel/Values" unique_id=862507388]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 416.0
+offset_right = 298.0
+offset_bottom = 460.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 20
+text = "Evasion
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DerivedAccuracyLabel2" type="Label" parent="Root/Panel/Values" unique_id=388338425]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 415.0
+offset_right = 453.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0.203922, 0.133333, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("3_v28qv")
+theme_override_font_sizes/font_size = 20
+text = "Accuracy
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="Control" parent="Root/Panel" unique_id=1069028333]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 29.0
+offset_top = 15.0
+offset_right = 29.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Buttons" unique_id=1824544030]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -5.0
+offset_right = 2.0
+offset_bottom = 16.0
+flat = true
+
+[node name="StrMinusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=204174169]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 20.0
+offset_right = 398.0
+offset_bottom = 42.0
+disabled = true
+flat = true
+
+[node name="StrPlusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=700574754]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 20.0
+offset_right = 450.0
+offset_bottom = 42.0
+flat = true
+
+[node name="AgiMinusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=729798194]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 64.0
+offset_right = 398.0
+offset_bottom = 86.0
+disabled = true
+flat = true
+
+[node name="AgiPlusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=621482126]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 64.0
+offset_right = 450.0
+offset_bottom = 86.0
+flat = true
+
+[node name="VitMinusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=1193827224]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 108.0
+offset_right = 399.0
+offset_bottom = 130.0
+disabled = true
+flat = true
+
+[node name="VitPlusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=403015420]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 108.0
+offset_right = 450.0
+offset_bottom = 130.0
+flat = true
+
+[node name="DexMinusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=141285641]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 152.0
+offset_right = 398.0
+offset_bottom = 174.0
+disabled = true
+flat = true
+
+[node name="DexPlusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=1788594194]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 152.0
+offset_right = 450.0
+offset_bottom = 174.0
+flat = true
+
+[node name="IntMinusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=1688617004]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 196.0
+offset_right = 398.0
+offset_bottom = 218.0
+disabled = true
+flat = true
+
+[node name="IntPlusBtn" type="Button" parent="Root/Panel/Buttons" unique_id=391834116]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 196.0
+offset_right = 450.0
+offset_bottom = 218.0
+flat = true

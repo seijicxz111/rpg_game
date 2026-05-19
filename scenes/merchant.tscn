@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://et1nldcuw046"]
+
+[ext_resource type="Script" uid="uid://dsvbcmvrdoch0" path="res://scripts/merchant.gd" id="1_merchant"]
+[ext_resource type="FontFile" uid="uid://tlps3m8cgn7v" path="res://assets/Icons/04B_03__.TTF" id="2_font"]
+[ext_resource type="SpriteFrames" uid="uid://3de8ybrk2e0r" path="res://resources/merchant_sprite_frames.tres" id="4_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 44.0
+
+[node name="Merchant" type="Area2D" unique_id=301136409]
+collision_layer = 0
+script = ExtResource("1_merchant")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1212702772]
+texture_filter = 1
+sprite_frames = ExtResource("4_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=178481616]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1368418176]
+visible = false
+offset_left = -42.0
+offset_top = -60.0
+offset_right = 42.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "Press E"
+horizontal_alignment = 1

@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://oj5n8do1vifm"]
+
+[ext_resource type="Script" uid="uid://dh3hqxfytgvdh" path="res://scripts/hog.gd" id="1_hog"]
+[ext_resource type="PackedScene" uid="uid://bqjbmfyoevyyb" path="res://scenes/floating_text.tscn" id="2_float"]
+[ext_resource type="Texture2D" uid="uid://csju0kj4ytcpj" path="res://assets/hog/hog_run_front.png" id="3_run_front"]
+[ext_resource type="Texture2D" uid="uid://ckgtdipbt5t2s" path="res://assets/hog/hog_run_back.png" id="4_run_back"]
+[ext_resource type="Texture2D" uid="uid://c7v346dhcbdx7" path="res://assets/hog/hog_run_side.png" id="5_run_side"]
+[ext_resource type="Texture2D" uid="uid://j77qyjl4mw1i" path="res://assets/hog/hog_curl.png" id="6_curl"]
+[ext_resource type="Texture2D" uid="uid://c5ydqjtthxgwj" path="res://assets/hog/hog_curl_side.png" id="7_curl_side"]
+[ext_resource type="Script" uid="uid://c6yhk64sryerw" path="res://scripts/components/hit_box.gd" id="8_hit"]
+[ext_resource type="Script" uid="uid://cojc87ylkf6dv" path="res://scripts/components/hurt_box.gd" id="9_hurt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_curl"]
+atlas = ExtResource("6_curl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_curl_side"]
+atlas = ExtResource("7_curl_side")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fua74"]
+atlas = ExtResource("3_run_front")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scong"]
+atlas = ExtResource("5_run_side")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idrt1"]
+atlas = ExtResource("4_run_back")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjaii"]
+atlas = ExtResource("3_run_front")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubtrl"]
+atlas = ExtResource("3_run_front")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kaudw"]
+atlas = ExtResource("3_run_front")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvejg"]
+atlas = ExtResource("5_run_side")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8r3s"]
+atlas = ExtResource("5_run_side")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to1dm"]
+atlas = ExtResource("5_run_side")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s321q"]
+atlas = ExtResource("4_run_back")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch5gs"]
+atlas = ExtResource("4_run_back")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe0fk"]
+atlas = ExtResource("4_run_back")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hog"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_curl")
+}],
+"loop": true,
+"name": &"curl_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_curl_side")
+}],
+"loop": true,
+"name": &"curl_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_curl")
+}],
+"loop": true,
+"name": &"curl_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fua74")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scong")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idrt1")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjaii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubtrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kaudw")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvejg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8r3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to1dm")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s321q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ch5gs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe0fk")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jab"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_roll"]
+radius = 13.0
+
+[node name="Hog" type="CharacterBody2D" unique_id=793984352 groups=["enemies"]]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_hog")
+jab_hurt_box_path = NodePath("JabHurtBox")
+roll_hurt_box_path = NodePath("RollHurtBox")
+body_visual_path = NodePath("AnimatedSprite2D")
+max_health = 42
+xp_reward = 32
+floating_text_scene = ExtResource("2_float")
+gold_drop_chance = 0.85
+gold_max = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=132310108]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_hog")
+animation = &"walk_up"
+autoplay = "idle_down"
+frame_progress = 0.6518824
+
+[node name="HpBarAnchor" type="Node2D" parent="." unique_id=1721021631]
+position = Vector2(0, -15)
+scale = Vector2(0.55, 0.55)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1555563783]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=99316212]
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+script = ExtResource("8_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1523241668]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="JabHurtBox" type="Area2D" parent="." unique_id=415950140]
+collision_layer = 8
+monitoring = false
+monitorable = false
+script = ExtResource("9_hurt")
+damage = 7
+knockback_force = 150.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JabHurtBox" unique_id=1104963588]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_jab")
+
+[node name="RollHurtBox" type="Area2D" parent="." unique_id=32392331]
+collision_layer = 8
+monitoring = false
+monitorable = false
+script = ExtResource("9_hurt")
+damage = 12
+knockback_force = 320.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RollHurtBox" unique_id=1196485284]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_roll")
